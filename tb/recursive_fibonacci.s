@@ -6,7 +6,7 @@
 
 _start:
     addi    a0, x0, 7      # a0 = 5
-    jal     ra, fib           # ra = return addr, jump to fib
+    jal     ra, fib        # ra = return addr, jump to fib, ra = x1 register
 
 halt:
     jal     x0, halt        # stop here forever
@@ -19,6 +19,7 @@ halt:
 # --------------------------------------------------
 fib:
     # Prologue
+    # sp = x2 by convention
     addi    sp, sp, -16     # ff010113  The first execution from the very beginning up to here are all correct. There has to be something wrong with the later stack push and etc.
     sw      ra, 12(sp)      #
     sw      s0, 8(sp)
